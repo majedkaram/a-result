@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>نتيجة مدرسة دشنا بنين الابتدائية</title>
+
+<style>
+body{
+    font-family: Tahoma;
+    background: linear-gradient(#081f44,#1d56a5);
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+.header{
+    background: #0b3a7a;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 0 10px black;
+}
+
+.school-img{
+    width: 120px;
+    margin-top: 15px;
+    filter: drop-shadow(0 0 5px black);
+}
+
+.container{
+    width: 420px;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px black;
+}
+
+.hint{
+    font-size: 14px;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+input{
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+button{
+    margin-top: 10px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    background: gold;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#result{
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* 👇 مديرة المدرسة تحت البحث */
+.principal{
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    مدرسة دشنا بنين الابتدائية - لمعرفة هل لدي الطالب دور ثان ام لا من الصف الثالث الابتدائي الي السادس الابتدائي
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src="image.jpg" alt="صورة"
+         width="200"
+         style="border-radius:10px; box-shadow:0 0 10px black;">
+</div>
+
+
+<div class="container">
+    <p class="hint">اكتب الاسم ثلاثي لضمان عرض النتيجة الصحيحة</p>
+
+    <input type="text" id="name" placeholder="مثال: أحمد محمد علي">
+    <br>
+
+    <button onclick="check()">عرض النتيجة</button>
+
+    <!-- 👇 المديرة تحت مربع البحث -->
+    <div class="principal">
+        مديرة المدرسة: أ/ حنان محمد خليل
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+const failList = [
+"ابو القاسم نعماني سالم",
+"انس محمد بلال",
+"انس ياسر علي",
+"ايوب محمد ايوب",
+"حمزه سعودي صابر",
+"عثمان نعماني صبحي",
+"محمد عبد الحكم عبده",
+"احمد مصطفي فؤاد  ",
+"ادم باسم حماده  ",
+"ادم حسين فاروق  ",
+"ادم حنفي محمود  ",
+"اسلام عرفات عبدالباري ",
+"اشرف رمضان قاسم ",
+"امين عبدالحميد عثمان ",
+"حمدي محمد العربي حمدي ",
+"خالد احمد محمد  ",
+"خالد عمر فتحي ",
+"زياد علاء العبد ",
+"سالم سعودي صابر ",
+"طه خالد كامل ",
+"عبد الرحمن ايمن كمال  ",
+"عبدالرحمن محمد حسن  ",
+"على محمد المهدى ",
+"علي محمد عبدالمجيد ",
+"عمار رمضان قاسم ",
+"عمر رمضان قاسم ",
+"مالك ممدوح فارس ",
+"ماهر محمد سنوسي ",
+"محمد عزت محمد  ",
+"محمد محسن عكوش ",
+"محمد وليد ابوالحمد ",
+"محمود احمد ابوالنجا ",
+"مدثر ايمن خليفة ",
+"عبد الهادي الطوخي",
+"يوسف مصطفي نصرالله  ",
+"ابراهيم بخيت محمود ",
+"احمد قدرى وفدى ",
+"اشرف احمد محمد ",
+"الادهم ابو الوفا ضاحي  ",
+"احمد موسى عباس ",
+"ادهم يسري عبدالموجود ",
+"بلال رمضان حمدي ",
+"حماده عبد الرحيم حماده ",
+"حمزه سيد غريب ",
+"حمزه كرم عطا الله ",
+"حمزه وليد ابوالحمد ",
+"خيري حمدي خيري ",
+"رحيم اشرف احمد  ",
+"سعيد حسين سعيد  ",
+"عبدالرحمن عرفات هلالى ",
+"عبدالرحمن على محمود ",
+"عبدالرحمن محمد صبحى  ",
+"عبدالله حسين احمد ",
+"على محمود بناوى ",
+"علي ابوالحسن حماده  ",
+"فارس كرم عطا  ",
+"فارس مسعد اسماعيل ",
+"محمد احمد محمد الصغير ",
+"محمد ايمن بشاري ",
+"محمد ايمن مبارك ",
+"محمد شاذلي ابوالعباس ",
+"محمد صلاح محمد  ",
+"محمد محمود سيد ",
+"محمدعبدالقادر جابر ",
+"محمد منصور عويضه ",
+"محمود سعيد حسن  ",
+"محمود مبارك حمدون  ",
+"محمود نعماتى حماده ",
+"مروان حسني مبارك ",
+"مصطفى دندراوي محمد ",
+"ياسين رمضان حجي ",
+"يوسف علاءالدين عبدالشافى ",
+"يوسف على زرزور  ",
+"يوسف ممدوح محمد ",
+"فارس محمود عبد المجيد ",
+"ابو المجد سامي ابو المجد  ",
+"احمد حسن نورالدين  ",
+"احمد حسنى محروس ",
+"احمد محمد ممدوح ",
+"حلمى رمضان حجي ",
+"حمزة رزق محمد  ",
+"حمزة علي هنداوي  ",
+"حمزه ممدوح نصر الدين  ",
+"ربيع حسن ربيع ",
+"زكريا عبد الناصر عطا  ",
+"زياد احمد عبدالسميع ",
+"سعيد حجازى سعيد  ",
+"شاذلى احمد على ",
+"عاطف محمد جمال ",
+"عباس كرم ابوالعباس  "
+];
+
+function normalize(text){
+    return text
+        .trim()
+        .replace(/[أإآ]/g,"ا")
+        .replace(/ى/g,"ي")
+        .replace(/ة/g,"ه")
+        .replace(/\s+/g," ")
+        .toLowerCase();
+}
+
+function normalize(text){
+    return text
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .toLowerCase();
+}
+
+function normalize(text) {
+    return text
+        .replace(/\s+/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .trim()
+        .toLowerCase();
+}
+
+function check() {
+
+    let name = document.getElementById("name").value;
+    let result = document.getElementById("result");
+
+    if (name.trim() === "") {
+        result.innerHTML = "من فضلك اكتب الاسم";
+        result.style.color = "white";
+        return;
+    }
+
+    const searchName = normalize(name);
+
+    const found = failList.some(student =>
+        normalize(student) === searchName
+    );
+
+    if (found) {
+        result.innerHTML = "النتيجة: دور ثان ❌";
+        result.style.color = "red";
+    } else {
+        result.innerHTML = "النتيجة: تأكد من المدرسة ✅";
+        result.style.color = "lightgreen";
+    }
+}
+</script>
+
+</body>
+</html>
